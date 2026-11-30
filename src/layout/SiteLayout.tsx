@@ -7,6 +7,14 @@ import { company } from '../config/company'
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
+    const titles: Record<string, string> = {
+      '/': '1way | Uma via comum para decisões com confiança',
+      '/titan-core': 'Titan Core | A base de confiança da 1way',
+      '/livestock': 'Titan Livestock | Confiança em cada decisão',
+      '/verticais': 'Verticais Titan | Um núcleo, muitas cadeias',
+      '/sobre': 'Sobre a 1way | Trajetória e contato',
+    }
+    document.title = titles[pathname] ?? '1way | Plataforma Titan'
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
     else window.scrollTo(0, 0)
   }, [pathname, hash])
@@ -46,9 +54,13 @@ export function SiteLayout() {
             1way
           </Link>
           <nav aria-label="Principal" className="main-nav">
-            <Link to="/#produtos">Produtos</Link>
-            <Link to="/#sobre">Sobre</Link>
-            <Link to="/#contato">Contato</Link>
+            <NavLink to="/" end>
+              Início
+            </NavLink>
+            <NavLink to="/titan-core">Titan Core</NavLink>
+            <NavLink to="/livestock">Livestock</NavLink>
+            <NavLink to="/verticais">Verticais</NavLink>
+            <NavLink to="/sobre">Sobre e contato</NavLink>
             <AccountLinks />
           </nav>
         </div>

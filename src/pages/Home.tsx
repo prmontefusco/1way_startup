@@ -1,94 +1,112 @@
-import { company, formatAddress } from '../config/company'
-import { products, STATUS_LABELS } from '../config/products'
+import { Link } from 'react-router-dom'
 
 export function Home() {
-  const [core, ...modules] = products
   return (
-    <main>
-      <section className="hero">
-        <div className="container">
-          <p className="eyebrow">1way</p>
-          <h1>Uma base. Vários setores.</h1>
-          <p className="lead">
-            A 1way desenvolve o Titan: uma família de softwares construída sobre uma base comum, o{' '}
-            <strong>Titan Core</strong>.
-          </p>
-          <div className="hero-actions">
-            <a className="button" href="#produtos">
-              Conhecer os produtos
-            </a>
-            <a className="button secondary" href="#contato">
-              Falar com a 1way
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="produtos" className="section" aria-labelledby="produtos-titulo">
-        <div className="container">
-          <h2 id="produtos-titulo">Os softwares do Titan</h2>
-          <p className="section-lead">
-            O Titan Core é a base; cada módulo atende a um setor e todos compartilham o mesmo núcleo.
-          </p>
-
-          <div className="foundation card" data-status={core.status}>
-            <div className="card-head">
-              <h3>{core.name}</h3>
-              <span className={`badge ${core.status}`}>{STATUS_LABELS[core.status]}</span>
+    <main className="showcase">
+      <section className="hero platform-hero">
+        <div className="container platform-hero-grid">
+          <div>
+            <p className="eyebrow">1way · Plataforma Titan</p>
+            <h1>
+              Uma via comum.
+              <br />
+              <em>Decisões com confiança.</em>
+            </h1>
+            <p className="lead">
+              O Titan vai além da rastreabilidade. Conecta evidências, histórico e regras para
+              apoiar decisões explicáveis e auditáveis, começando pela cadeia da carne.
+            </p>
+            <div className="hero-actions">
+              <Link className="button" to="/livestock">
+                Conhecer o Livestock
+              </Link>
+              <Link className="button secondary" to="/titan-core">
+                Explorar o Titan Core
+              </Link>
             </div>
-            <p className="tagline">{core.tagline}</p>
-            <p>{core.description}</p>
           </div>
-
-          <ul className="product-grid">
-            {modules.map((product) => (
-              <li key={product.id} className="card" data-status={product.status}>
-                <div className="card-head">
-                  <h3>{product.name}</h3>
-                  <span className={`badge ${product.status}`}>{STATUS_LABELS[product.status]}</span>
-                </div>
-                <p className="tagline">{product.tagline}</p>
-                <p>{product.description}</p>
-              </li>
-            ))}
-          </ul>
+          <div
+            className="brand-architecture"
+            aria-label="Relação entre 1way, Titan Core e verticais"
+          >
+            <span className="architecture-label">A empresa e a visão</span>
+            <strong className="architecture-brand">1way</strong>
+            <p>Uma via comum para conectar evidências e decisões.</p>
+            <div className="architecture-core">
+              <span>A base tecnológica</span>
+              <strong>Titan Core</strong>
+              <small>Núcleo implementado e validado localmente</small>
+            </div>
+            <div className="architecture-vertical">
+              <strong>Titan Livestock</strong>
+              <span>Primeira aplicação · em desenvolvimento</span>
+            </div>
+            <Link to="/verticais">Outras cadeias e possibilidades</Link>
+          </div>
         </div>
       </section>
-
-      <section id="sobre" className="section alt" aria-labelledby="sobre-titulo">
-        <div className="container narrow-text">
-          <h2 id="sobre-titulo">Sobre a 1way</h2>
-          <p>
-            A 1way é a startup proprietária do Titan. Começamos pela pecuária, com o Titan
-            Livestock, e vamos levar a mesma base, o Titan Core, a outros setores: ativos,
-            mineração e floresta.
-          </p>
-          <p>
-            Como todos os módulos nascem do mesmo núcleo, identidade, regras e trilha de auditoria
-            são desenvolvidas uma vez e valem para todos.
-          </p>
+      <section className="section" aria-labelledby="explorar-titulo">
+        <div className="container">
+          <p className="kicker">Conheça o projeto no seu ritmo</p>
+          <h2 id="explorar-titulo">Uma base de confiança. Aplicações com propósito.</h2>
+          <div className="home-paths">
+            <article>
+              <p className="kicker">A base</p>
+              <h3>Titan Core</h3>
+              <p>
+                Evidências, políticas, decisões e dossiês reunidos em uma estrutura comum, com
+                histórico e responsabilidades preservados.
+              </p>
+              <Link className="text-link" to="/titan-core">
+                Como o Core funciona
+              </Link>
+            </article>
+            <article className="home-livestock">
+              <img
+                src="/images/titan-livestock.webp"
+                alt="Rebanho bovino em paisagem rural, imagem ilustrativa"
+                width="2816"
+                height="1536"
+              />
+              <div>
+                <p className="kicker">O foco atual</p>
+                <h3>Titan Livestock</h3>
+                <p>
+                  Origem, sanidade e elegibilidade por mercado. Explore o problema, a solução e uma
+                  demonstração de decisão.
+                </p>
+                <Link className="text-link" to="/livestock">
+                  Explorar a primeira vertical
+                </Link>
+              </div>
+            </article>
+            <article>
+              <p className="kicker">As possibilidades</p>
+              <h3>Um ecossistema de verticais</h3>
+              <p>
+                Asset, Mining e Woods, além de possibilidades como açaí, café e outras cadeias que
+                precisam demonstrar sua trajetória.
+              </p>
+              <Link className="text-link" to="/verticais">
+                Conhecer as verticais
+              </Link>
+            </article>
+          </div>
         </div>
       </section>
-
-      <section id="contato" className="section" aria-labelledby="contato-titulo">
-        <div className="container narrow-text">
-          <h2 id="contato-titulo">Contato</h2>
-          <dl className="contact">
-            <dt>Responsável</dt>
-            <dd>{company.owner}</dd>
-            <dt>E-mail</dt>
-            <dd>
-              <a href={`mailto:${company.email}`}>{company.email}</a>
-            </dd>
-            <dt>Telefone</dt>
-            <dd>
-              <a href={company.phoneHref}>{company.phone}</a>
-            </dd>
-            <dt>Endereço</dt>
-            <dd>
-              <address>{formatAddress()}</address>
-            </dd>
-          </dl>
+      <section className="section alt">
+        <div className="container home-about">
+          <div>
+            <p className="kicker">Sobre a 1way</p>
+            <h2>Uma visão que começou no agro e pode conectar muitas cadeias.</h2>
+            <p>
+              Projeto concebido em fevereiro de 2026, com desenvolvimento iniciado aproximadamente
+              em maio. Conheça a trajetória, o estágio atual e a proposta de impacto.
+            </p>
+          </div>
+          <Link className="button secondary" to="/sobre">
+            Nossa história e contato
+          </Link>
         </div>
       </section>
     </main>

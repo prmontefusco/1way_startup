@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom'
 import { RequireAdmin, RequireAuth } from './auth/guards'
 import { SiteLayout } from './layout/SiteLayout'
 import { Home } from './pages/Home'
+import { AboutPage, CorePage, LivestockPage, VerticalsPage } from './pages/TitanPages'
 import { NotFound } from './pages/NotFound'
 import { Privacy } from './pages/Privacy'
 
@@ -24,34 +25,38 @@ export function App() {
         </p>
       }
     >
-    <Routes>
-      <Route element={<SiteLayout />}>
-        <Route index element={<Home />} />
-        <Route path="entrar" element={<Login />} />
-        <Route path="cadastro" element={<Register />} />
-        <Route path="recuperar-senha" element={<ResetPassword />} />
-        <Route path="privacidade" element={<Privacy />} />
-        <Route
-          path="conta"
-          element={
-            <RequireAuth>
-              <Account />
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="admin/usuarios"
-          element={
-            <RequireAuth>
-              <RequireAdmin>
-                <AdminUsers />
-              </RequireAdmin>
-            </RequireAuth>
-          }
-        />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+      <Routes>
+        <Route element={<SiteLayout />}>
+          <Route index element={<Home />} />
+          <Route path="titan-core" element={<CorePage />} />
+          <Route path="livestock" element={<LivestockPage />} />
+          <Route path="verticais" element={<VerticalsPage />} />
+          <Route path="sobre" element={<AboutPage />} />
+          <Route path="entrar" element={<Login />} />
+          <Route path="cadastro" element={<Register />} />
+          <Route path="recuperar-senha" element={<ResetPassword />} />
+          <Route path="privacidade" element={<Privacy />} />
+          <Route
+            path="conta"
+            element={
+              <RequireAuth>
+                <Account />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="admin/usuarios"
+            element={
+              <RequireAuth>
+                <RequireAdmin>
+                  <AdminUsers />
+                </RequireAdmin>
+              </RequireAuth>
+            }
+          />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
     </Suspense>
   )
 }
