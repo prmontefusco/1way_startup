@@ -1,0 +1,13 @@
+# Configuração do Firebase App Hosting (executa o site no Cloud Run).
+# Documentação: https://firebase.google.com/docs/app-hosting/configure
+#
+# O build roda `npm run build` e o contêiner roda `npm start` (server.js), que serve a pasta dist/
+# na porta definida pela variável PORT.
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  # Escala a zero quando não há visitas (custa nada parado); a primeira visita depois disso
+  # espera a instância subir. Para evitar essa espera, use minInstances: 1 (tem custo contínuo).
+  minInstances: 0
+  maxInstances: 2
+  concurrency: 80

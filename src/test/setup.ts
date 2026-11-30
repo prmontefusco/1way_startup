@@ -4,6 +4,8 @@ import { afterEach } from 'vitest'
 
 afterEach(() => cleanup())
 
-// O jsdom não implementa rolagem.
-Element.prototype.scrollIntoView = () => undefined
-window.scrollTo = () => undefined
+// O jsdom não implementa rolagem. (Testes em ambiente `node` não têm DOM: nada a ajustar.)
+if (typeof Element !== 'undefined') {
+  Element.prototype.scrollIntoView = () => undefined
+  window.scrollTo = () => undefined
+}
