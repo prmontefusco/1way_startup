@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.firebase/
+*.log
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Configuração local e segredos: nunca versionar.
+.env
+.env.local
+.env.*.local
+*-service-account*.json
+serviceAccount*.json

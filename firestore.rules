@@ -1,0 +1,80 @@
+rules_version = '2';
+
+// Regras do Firestore da 1way.
+//
+// Princípio: o navegador nunca é confiável. Quem pode ler ou alterar o quê é decidido
+// aqui, não na interface. A interface esconde botões; estas regras impedem de verdade.
+//
+// Coleção `users/{uid}` (um perfil por conta do Firebase Auth):
+//   - cada pessoa cria o PRÓPRIO perfil, sempre como `customer` e `active`;
+//   - cada pessoa lê o próprio perfil e altera apenas o próprio `displayName`;
+//   - administradores ativos leem todos os perfis e alteram `role` e `status` de OUTRAS
+//     pessoas (nunca o próprio, para ninguém se promover nem se rebaixar por engano);
+//   - perfis nunca são apagados;
+//   - conta `suspended` perde a escrita (continua podendo ler o próprio perfil para
+//     que a interface explique a situação).
+//
+// O primeiro administrador não pode ser criado por estas regras (por segurança):
+// veja o README, seção "Primeiro administrador".
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profilePath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function isActiveAdmin() {
+      return signedIn()
+        && exists(profilePath(request.auth.uid))
+        && get(profilePath(request.auth.uid)).data.role == 'admin'
+        && get(profilePath(request.auth.uid)).data.status == 'active';
+    }
+
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isActiveAdmin());
+      allow list: if isActiveAdmin();
+
+      // Autocadastro: o próprio perfil, sem privilégios.
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(
+             ['uid', 'email', 'displayName', 'role', 'status', 'createdAt', 'updatedAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 120
+        && request.resource.data.role == 'customer'
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      // A própria pessoa altera só o nome, e só enquanto a conta está ativa.
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && resource.data.status == 'active'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 120
+        && request.resource.data.updatedAt == request.time;
+
+      // Administrador ativo altera papel e situação de OUTRA pessoa.
+      allow update: if isActiveAdmin()
+        && request.auth.uid != uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'status', 'updatedAt'])
+        && request.resource.data.role in ['admin', 'staff', 'customer']
+        && request.resource.data.status in ['active', 'suspended']
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // Tudo que não foi liberado acima fica negado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
