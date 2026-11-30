@@ -38,8 +38,9 @@ export const products: readonly Product[] = [
   {
     id: 'titan-asset',
     name: 'Titan Asset',
-    tagline: 'Ativos',
-    description: 'Gestão de ativos, construída sobre o mesmo Titan Core.',
+    tagline: 'Manutenção e ativos técnicos',
+    description:
+      'Manutenção, peças e contratos de sustentação para ativos técnicos complexos, construída sobre o mesmo Titan Core.',
     status: 'planejado',
     isFoundation: false,
   },
