@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { TitanIdentity } from '../components/TitanIdentity'
 import {
   AboutSection,
   ContactSection,
@@ -33,6 +34,9 @@ export function CorePage() {
         description="O núcleo técnico da plataforma de confiança: implementado e validado localmente, com capacidades complementares em evolução."
       />
       <CoreSection />
+      <div className="container core-identity">
+        <TitanIdentity name="Core" />
+      </div>
       <section className="section">
         <div className="container split-intro">
           <div>

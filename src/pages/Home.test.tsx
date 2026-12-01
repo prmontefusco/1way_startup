@@ -43,7 +43,12 @@ describe('Apresentação institucional em páginas', () => {
         .getAllByRole('heading', { level: 3 })
         .map((h) => h.textContent),
     ).toEqual(['Titan Core', 'Titan Livestock', 'Titan Asset', 'Titan Mining', 'Titan Woods'])
-    expect(screen.getAllByText('Planejado')).toHaveLength(3)
+    expect(screen.getAllByText('Planejado')).toHaveLength(2)
+    expect(screen.getByText('Desenvolvimento iniciado')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Conhecer Titan Asset' })).toHaveAttribute(
+      'href',
+      '/asset',
+    )
     expect(screen.getByText('Núcleo implementado')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Cadeia do açaí' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Cadeia do café' })).toBeInTheDocument()

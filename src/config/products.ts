@@ -1,4 +1,4 @@
-export type ProductStatus = 'implementado' | 'em-desenvolvimento' | 'planejado'
+export type ProductStatus = 'implementado' | 'em-desenvolvimento' | 'iniciado' | 'planejado'
 
 export interface Product {
   id: string
@@ -8,18 +8,23 @@ export interface Product {
   status: ProductStatus
   /** O Titan Core é a base comum: todos os demais módulos são construídos sobre ele. */
   isFoundation: boolean
+  href?: string
+  identity: string
 }
 
 export const STATUS_LABELS: Record<ProductStatus, string> = {
   implementado: 'Núcleo implementado',
   'em-desenvolvimento': 'Em desenvolvimento',
   planejado: 'Planejado',
+  iniciado: 'Desenvolvimento iniciado',
 }
 
 // Ordem de exibição definida pelo proprietário: Core, Livestock, Asset, Mining, Woods.
 export const products: readonly Product[] = [
   {
     id: 'titan-core',
+    href: '/titan-core',
+    identity: 'Core',
     name: 'Titan Core',
     tagline: 'A base de toda a família Titan',
     description:
@@ -29,6 +34,8 @@ export const products: readonly Product[] = [
   },
   {
     id: 'titan-livestock',
+    href: '/livestock',
+    identity: 'Livestock',
     name: 'Titan Livestock',
     tagline: 'Pecuária',
     description:
@@ -38,15 +45,18 @@ export const products: readonly Product[] = [
   },
   {
     id: 'titan-asset',
+    href: '/asset',
+    identity: 'Asset',
     name: 'Titan Asset',
-    tagline: 'Manutenção e ativos técnicos',
+    tagline: 'Aeroespacial, veículos militares e montadoras',
     description:
-      'Histórico de manutenção, peças, intervenções e contratos de sustentação para ativos técnicos complexos. A proposta é permitir demonstrar o que foi feito, por quem e com quais evidências. Iniciativa em pausa para concentrar o desenvolvimento no Livestock.',
-    status: 'planejado',
+      'Desenvolvimento já iniciado: ativos e configurações, peças, estoque, reservas, ordens de serviço e contratos de sustentação. Evolução em pausa para concentrar o foco atual no Livestock.',
+    status: 'iniciado',
     isFoundation: false,
   },
   {
     id: 'titan-mining',
+    identity: 'Mining',
     name: 'Titan Mining',
     tagline: 'Mineração',
     description:
@@ -56,6 +66,7 @@ export const products: readonly Product[] = [
   },
   {
     id: 'titan-woods',
+    identity: 'Woods',
     name: 'Titan Woods',
     tagline: 'Setor florestal',
     description:

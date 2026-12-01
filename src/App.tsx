@@ -6,6 +6,7 @@ import { Home } from './pages/Home'
 import { AboutPage, CorePage, LivestockPage, VerticalsPage } from './pages/TitanPages'
 import { NotFound } from './pages/NotFound'
 import { Privacy } from './pages/Privacy'
+import { AssetPage } from './pages/Asset'
 
 // Páginas que falam com o Firebase: carregadas só quando visitadas.
 const Account = lazy(() => import('./pages/Account').then((m) => ({ default: m.Account })))
@@ -30,6 +31,7 @@ export function App() {
           <Route index element={<Home />} />
           <Route path="titan-core" element={<CorePage />} />
           <Route path="livestock" element={<LivestockPage />} />
+          <Route path="asset" element={<AssetPage />} />
           <Route path="verticais" element={<VerticalsPage />} />
           <Route path="sobre" element={<AboutPage />} />
           <Route path="entrar" element={<Login />} />

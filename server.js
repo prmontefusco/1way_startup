@@ -1,8 +1,8 @@
 // Servidor estático mínimo, sem dependências, para o Firebase App Hosting (Cloud Run).
 //
 // O App Hosting executa um servidor Node (`npm start`) e espera que ele escute na porta
-// da variável PORT. O app é um site estático (Vite): aqui só servimos a pasta `dist/`,
-// com "fallback" para `index.html` nas rotas do React Router (ex.: /conta, /entrar).
+// da variável PORT. As páginas públicas têm HTML pré-renderizado em `dist/`;
+// rotas de conta usam app.html com noindex e endereços desconhecidos respondem 404.
 import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path'
@@ -22,6 +22,7 @@ const TYPES = {
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
   '.map': 'application/json; charset=utf-8',
   '.woff2': 'font/woff2',
 }
@@ -38,6 +39,13 @@ const SECURITY_HEADERS = {
 export function createAppServer(root) {
   const base = resolve(root)
   const gzipCache = new Map()
+  const appPaths = new Set([
+    '/conta',
+    '/entrar',
+    '/cadastro',
+    '/recuperar-senha',
+    '/admin/usuarios',
+  ])
 
   async function readFileIfFile(path) {
     try {
@@ -55,7 +63,11 @@ export function createAppServer(root) {
     }
 
     if (req.method !== 'GET' && req.method !== 'HEAD') {
-      return send(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' }, 'Método não permitido')
+      return send(
+        405,
+        { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' },
+        'Método não permitido',
+      )
     }
 
     let pathname
@@ -67,6 +79,22 @@ export function createAppServer(root) {
     if (pathname.includes('\0')) {
       return send(400, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Requisição inválida')
     }
+    if (
+      pathname === '/index.html' ||
+      pathname === '/app.html' ||
+      pathname === '/404.html' ||
+      pathname === '/seo-routes.json'
+    ) {
+      return send(
+        404,
+        { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' },
+        'Não encontrado',
+      )
+    }
+    if (pathname !== '/' && pathname.endsWith('/')) {
+      const url = new URL(req.url, 'http://localhost')
+      return send(301, { Location: url.pathname.replace(/\/+$/, '') + url.search }, '')
+    }
 
     // Nunca sair de `dist/`: resolve o caminho e confere que continua dentro da pasta.
     const candidate = resolve(join(base, normalize(pathname)))
@@ -75,18 +103,38 @@ export function createAppServer(root) {
     let file = inside ? candidate : null
     let body = file ? await readFileIfFile(file) : null
     let isFallback = false
+    let status = 200
+    let noindex = false
+
+    if (!body && file && !extname(pathname)) {
+      const index = join(file, 'index.html')
+      body = await readFileIfFile(index)
+      if (body) file = index
+    }
 
     if (!body) {
-      // Arquivo com extensão que não existe é 404 de verdade; o resto é rota do app.
+      // Recursos inexistentes e rotas desconhecidas devem responder 404 real.
       if (extname(pathname)) {
         return send(404, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Não encontrado')
       }
-      file = join(base, 'index.html')
+      const isApp = appPaths.has(pathname)
+      noindex = isApp || pathname !== '/'
+      status = isApp || pathname === '/' ? 200 : 404
+      file = join(base, isApp ? 'app.html' : pathname === '/' ? 'index.html' : '404.html')
       body = await readFileIfFile(file)
+      // Mantém compatibilidade com builds antigos e fixtures sem pré-renderização.
+      if (!body) {
+        file = join(base, 'index.html')
+        body = await readFileIfFile(file)
+      }
       isFallback = true
     }
     if (!body) {
-      return send(503, { 'Content-Type': 'text/plain; charset=utf-8' }, 'Site ainda não foi gerado (rode npm run build)')
+      return send(
+        503,
+        { 'Content-Type': 'text/plain; charset=utf-8' },
+        'Site ainda não foi gerado (rode npm run build)',
+      )
     }
 
     const type = TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream'
@@ -96,6 +144,7 @@ export function createAppServer(root) {
       // Arquivos em /assets têm hash no nome: podem ficar em cache para sempre.
       'Cache-Control': isAsset ? 'public, max-age=31536000, immutable' : 'no-cache',
       Vary: 'Accept-Encoding',
+      ...(noindex ? { 'X-Robots-Tag': 'noindex, follow' } : {}),
     }
 
     if (COMPRESSIBLE.test(type) && /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''))) {
@@ -104,9 +153,13 @@ export function createAppServer(root) {
         zipped = { source: body, data: gzipSync(body) }
         gzipCache.set(file, zipped)
       }
-      return send(200, { ...headers, 'Content-Encoding': 'gzip', 'Content-Length': zipped.data.length }, zipped.data)
+      return send(
+        status,
+        { ...headers, 'Content-Encoding': 'gzip', 'Content-Length': zipped.data.length },
+        zipped.data,
+      )
     }
-    return send(200, { ...headers, 'Content-Length': body.length }, body)
+    return send(status, { ...headers, 'Content-Length': body.length }, body)
   })
 }
 

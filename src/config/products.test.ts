@@ -17,9 +17,13 @@ describe('produtos', () => {
     expect(products.filter((p) => p.isFoundation).map((p) => p.name)).toEqual(['Titan Core'])
   })
 
-  it('Asset, Mining e Woods constam como planejados, não como disponíveis', () => {
+  it('distingue Asset iniciado das verticais planejadas', () => {
     const planned = products.filter((p) => p.status === 'planejado').map((p) => p.name)
-    expect(planned).toEqual(['Titan Asset', 'Titan Mining', 'Titan Woods'])
+    expect(planned).toEqual(['Titan Mining', 'Titan Woods'])
+    expect(products.find((p) => p.id === 'titan-asset')).toMatchObject({
+      status: 'iniciado',
+      href: '/asset',
+    })
   })
 
   it('ids são únicos', () => {

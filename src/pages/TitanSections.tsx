@@ -1,7 +1,60 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { TitanIdentity } from '../components/TitanIdentity'
 import { BrandLogo } from '../components/BrandLogo'
 import { company, formatAddress } from '../config/company'
 import { products, STATUS_LABELS } from '../config/products'
+
+const applicationPossibilities = [
+  [
+    'Zona Franca de Manaus',
+    'Relacionar mercadorias, movimentações, notas fiscais e documentos para reconstruir a trajetória de cada operação.',
+  ],
+  [
+    'Direito e perícia',
+    'Registrar a cadeia de custódia de evidências digitais, com origem, responsáveis e histórico de acesso e transferência.',
+  ],
+  [
+    'Prontuários médicos',
+    'Preservar autoria e histórico de alterações e acessos a registros clínicos, com permissões e proteção dos dados.',
+  ],
+  [
+    'Gastos públicos',
+    'Relacionar despesas de governos municipais, estaduais e federal a documentos, responsáveis e justificativas.',
+  ],
+  [
+    'Licitações e contratos públicos',
+    'Conectar etapas, propostas, decisões, entregas e pagamentos aos registros que os sustentam.',
+  ],
+  [
+    'Logística e transporte',
+    'Acompanhar transferências de custódia, recebimentos e ocorrências ao longo do percurso de uma carga.',
+  ],
+  [
+    'Medicamentos e cadeia de frio',
+    'Relacionar lotes, movimentações e registros de conservação às evidências disponíveis em cada etapa.',
+  ],
+  [
+    'Energia e infraestrutura',
+    'Organizar históricos de inspeção, manutenção e intervenções em equipamentos e instalações.',
+  ],
+  [
+    'Construção e obras',
+    'Vincular materiais, medições, entregas e alterações do projeto às evidências de execução.',
+  ],
+  [
+    'Seguros e sinistros',
+    'Reunir documentos, vistorias e acontecimentos para apoiar a análise e explicar decisões sobre um caso.',
+  ],
+  [
+    'Certificações e auditorias',
+    'Organizar requisitos, evidências e revisões para facilitar a conferência do que sustenta uma avaliação.',
+  ],
+  [
+    'Pesquisa e laboratórios',
+    'Registrar a trajetória de amostras, procedimentos e resultados, preservando autoria e histórico.',
+  ],
+]
 
 const capabilities = [
   [
@@ -120,6 +173,7 @@ export function LivestockHero() {
         height="1536"
       />
       <div className="container hero-content">
+        <TitanIdentity name="Livestock" className="titan-identity-on-dark" />
         <p className="eyebrow">1way · Tecnologia para cadeias de confiança</p>
         <p className="hero-product">TITAN LIVESTOCK</p>
         <h1>
@@ -382,18 +436,25 @@ export function EcosystemSection() {
         <div className="ecosystem-grid" role="group" aria-label="Produtos da família Titan">
           {products.map((product) => (
             <article key={product.id} className="card" data-status={product.status}>
+              <TitanIdentity name={product.identity} />
               <div className="card-head">
                 <h3>{product.name}</h3>
                 <span className={`badge ${product.status}`}>{STATUS_LABELS[product.status]}</span>
               </div>
               <p className="tagline">{product.tagline}</p>
               <p>{product.description}</p>
+              {product.href && (
+                <Link className="text-link product-details" to={product.href}>
+                  Conhecer {product.name}
+                </Link>
+              )}
             </article>
           ))}
         </div>
         <p className="scope-note">
-          Asset, Mining e Woods representam possibilidades de expansão, sem oferta comercial ativa.
-          A prioridade permanece no Livestock.
+          O Asset já foi iniciado e sua evolução está em pausa. Mining e Woods são aplicações
+          planejadas. O desenvolvimento ativo permanece concentrado no Livestock; estas verticais
+          ainda não têm oferta comercial em produção.
         </p>
         <div className="new-chains" aria-labelledby="cadeias-titulo">
           <div className="split-intro">
@@ -457,6 +518,28 @@ export function EcosystemSection() {
               Conversar sobre a sua cadeia
             </a>
           </div>
+        </div>
+        <div className="application-possibilities" aria-labelledby="possibilidades-titulo">
+          <p className="kicker">Além das primeiras verticais</p>
+          <h3 id="possibilidades-titulo">Onde mais a confiança pode fazer diferença?</h3>
+          <p className="section-lead">
+            Uma lista de possibilidades para explorar: onde há documentos, responsabilidades e
+            decisões que precisam ser explicadas, a estrutura do Titan pode encontrar novas
+            aplicações.
+          </p>
+          <dl className="possibilities-list">
+            {applicationPossibilities.map(([name, description]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{description}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="scope-note">
+            Ideias exploratórias, sem produto disponível ou compromisso de lançamento. Cada
+            aplicação depende de validação com o setor, requisitos próprios e regras de acesso e
+            proteção de dados adequadas ao contexto.
+          </p>
         </div>
       </div>
     </section>

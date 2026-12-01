@@ -135,3 +135,35 @@ O SDK do Firebase (a parte pesada) é carregado sob demanda: a página instituci
 3. **Clientes** (`clientes/{id}` ligados a organizações do Titan) e **planos/assinaturas**, com as regras de segurança correspondentes e o meio de cobrança a definir.
 4. Cloud Function para suspender de verdade (Admin SDK) e para eliminar dados a pedido.
 5. Integração com o Titan (identidade compartilhada com o Keycloak do Titan, ou vínculo por organização), quando houver decisão sobre o desenho.
+
+## SEO e indexação (1way.com.br)
+
+O build agora pré-renderiza as sete páginas públicas em HTML completo, com React
+hidratando as interações no navegador. `src/config/seo.ts` concentra títulos,
+descrições, URLs canônicas, imagens de compartilhamento e dados estruturados
+(Organization, WebSite, WebPage/AboutPage e BreadcrumbList). A navegação interna
+atualiza os mesmos metadados. Não são publicados preços, avaliações ou certificações
+que o projeto ainda não tenha.
+
+`npm run build` também gera `dist/sitemap.xml`, `dist/robots.txt`, `dist/app.html`
+(área de conta com noindex) e `dist/404.html`. O servidor responde 404 para rotas
+inexistentes e normaliza barras finais com redirecionamento 301. As rotas de conta
+continuam acessíveis aos robôs para que possam ler a diretiva noindex; robots.txt
+não é mecanismo de segurança. As permissões do Firebase continuam responsáveis
+pelo acesso aos dados.
+
+O domínio canônico é **https://1way.com.br**. Se ele mudar, atualize `SITE_URL` em
+`src/config/seo.ts` e gere um novo build. A metatag de verificação fornecida pelo
+proprietário está no `index.html` e permanece em todas as páginas geradas.
+
+Após a publicação, no Google Search Console:
+
+1. Para uma propriedade do tipo **Prefixo do URL**, use `https://1way.com.br/` e
+   confirme a verificação pelo método **Tag HTML**. Se a propriedade for do tipo
+   **Domínio**, o método é um registro TXT no DNS; a metatag não substitui esse passo.
+2. Envie **https://1way.com.br/sitemap.xml** na seção Sitemaps.
+3. Use a inspeção de URL na página inicial, `/titan-core`, `/livestock` e `/asset`
+   para conferir a versão publicada e solicitar indexação.
+
+A presença da metatag não comprova que o Search Console já verificou a propriedade.
+A indexação e a posição nos resultados são decisões do Google, sem prazo garantido.
