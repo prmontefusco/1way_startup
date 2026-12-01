@@ -56,6 +56,7 @@ export function SiteLayout() {
             <NavLink to="/livestock">Livestock</NavLink>
             <NavLink to="/asset">Asset</NavLink>
             <NavLink to="/verticais">Verticais</NavLink>
+            <NavLink to="/portfolio">Portfólio</NavLink>
             <NavLink to="/sobre">Sobre e contato</NavLink>
             <AccountLinks />
           </nav>

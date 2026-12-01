@@ -95,6 +95,22 @@ export function Home() {
           </div>
         </div>
       </section>
+      <section className="section portfolio-summary" aria-labelledby="portfolio-resumo-titulo">
+        <div className="container home-about">
+          <div>
+            <p className="kicker">Além do Titan</p>
+            <h2 id="portfolio-resumo-titulo">Conheça também o portfólio da 1way.</h2>
+            <p>
+              <strong>CVLIVRE:</strong> plataforma de currículos já disponível online.{' '}
+              <strong>1way — fila digital:</strong> aplicação de atendimento em desenvolvimento, com
+              conclusão prevista para o fim de dezembro de 2026.
+            </p>
+          </div>
+          <Link className="button secondary" to="/portfolio">
+            Explorar o portfólio
+          </Link>
+        </div>
+      </section>
       <section className="section alt">
         <div className="container home-about">
           <div>

@@ -138,7 +138,7 @@ O SDK do Firebase (a parte pesada) é carregado sob demanda: a página instituci
 
 ## SEO e indexação (1way.com.br)
 
-O build agora pré-renderiza as sete páginas públicas em HTML completo, com React
+O build agora pré-renderiza as oito páginas públicas em HTML completo, com React
 hidratando as interações no navegador. `src/config/seo.ts` concentra títulos,
 descrições, URLs canônicas, imagens de compartilhamento e dados estruturados
 (Organization, WebSite, WebPage/AboutPage e BreadcrumbList). A navegação interna

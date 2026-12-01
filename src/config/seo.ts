@@ -44,6 +44,13 @@ export const PUBLIC_PAGES = {
     name: 'Sobre e contato',
     image: '/images/1way-logo.png',
   },
+  '/portfolio': {
+    title: 'Portfólio 1way | CVLIVRE, fila digital e plataforma Titan',
+    description:
+      'Conheça o portfólio da 1way: CVLIVRE disponível online, aplicação de fila digital em desenvolvimento e a plataforma de confiança Titan.',
+    name: 'Portfólio',
+    image: '/images/1way-logo.png',
+  },
   '/privacidade': {
     title: 'Política de privacidade | 1way',
     description:
