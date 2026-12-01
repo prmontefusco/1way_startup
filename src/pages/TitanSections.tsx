@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BrandLogo } from '../components/BrandLogo'
 import { company, formatAddress } from '../config/company'
 import { products, STATUS_LABELS } from '../config/products'
 
@@ -470,6 +471,7 @@ export function AboutSection() {
           <div>
             <p className="kicker">Da ideia ao protótipo</p>
             <h2 id="sobre-titulo">Sobre a 1way</h2>
+            <BrandLogo className="about-logo" />
           </div>
           <div>
             <p className="section-lead">

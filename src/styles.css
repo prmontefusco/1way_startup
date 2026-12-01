@@ -1353,3 +1353,64 @@ html {
     width: 100%;
   }
 }
+
+/* Logo transparente integrada à superfície de cada seção. */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  max-width: 100%;
+  background: transparent;
+  vertical-align: middle;
+  overflow: hidden;
+}
+.brand-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.architecture-logo {
+  width: 260px;
+  margin: 0.8rem 0;
+}
+.about-logo {
+  width: 320px;
+  margin-top: 1.25rem;
+}
+.footer-logo {
+  width: 140px;
+}
+.footer-row {
+  align-items: center;
+}
+@media (max-width: 680px) {
+  .site-header .brand-logo {
+    width: 140px;
+  }
+  .architecture-logo {
+    width: 230px;
+  }
+}
+
+.site-header {
+  background: #e5efe8;
+  color: #102f2b;
+  border-bottom: 1px solid #c8d9cf;
+}
+.site-header .main-nav a:not(.button) {
+  color: #193a32;
+}
+.site-header .button.small {
+  color: #193a32;
+  border-color: #71917d;
+  background: transparent;
+}
+.site-header .button.small:hover {
+  background: #d3e3d8;
+  border-color: #42644b;
+}
+.logo-filter-definitions {
+  position: absolute;
+  pointer-events: none;
+}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { BrandLogo } from '../components/BrandLogo'
 
 export function Home() {
   return (
@@ -30,7 +31,7 @@ export function Home() {
             aria-label="Relação entre 1way, Titan Core e verticais"
           >
             <span className="architecture-label">A empresa e a visão</span>
-            <strong className="architecture-brand">1way</strong>
+            <BrandLogo className="architecture-logo" onDark />
             <p>Uma via comum para conectar evidências e decisões.</p>
             <div className="architecture-core">
               <span>A base tecnológica</span>
