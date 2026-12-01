@@ -37,6 +37,7 @@ export function AssetPage() {
             <Link className="asset-back" to="/verticais">
               Ecossistema Titan
             </Link>
+            <TitanIdentity name="Asset" className="titan-identity-on-dark" />
             <p className="eyebrow">Aeroespacial · veículos militares · montadoras</p>
             <h1 id="asset-titulo">Titan Asset</h1>
             <p className="asset-statement">
@@ -60,19 +61,6 @@ export function AssetPage() {
               <Link className="button secondary" to="/sobre#contato">
                 Conversar sobre o Asset
               </Link>
-            </div>
-          </div>
-          <div className="asset-brand-panel">
-            <img
-              src="/images/titan-emblem-transparent.png"
-              alt="Emblema Titan: cabeça de carneiro facetada em metal escuro"
-              width="1254"
-              height="1254"
-              fetchPriority="high"
-            />
-            <div>
-              <strong>TITAN</strong>
-              <span>ASSET</span>
             </div>
           </div>
         </div>
