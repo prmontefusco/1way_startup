@@ -6,34 +6,36 @@ export function BrandLogo({ className = '', decorative = false, onDark = false }
   const filterId = useId().replace(/:/g, '')
   return (
     <span className={`brand-logo ${className}`}>
-      {onDark && (
+      {
         <svg width="0" height="0" aria-hidden="true" className="logo-filter-definitions">
           <defs>
             <filter id={filterId} colorInterpolationFilters="sRGB">
-              {/* Isola o azul da marca para clareá-lo, preservando o símbolo verde. */}
+              {/* Preserva a silhueta original; aplica a paleta da marca por região de cor. */}
               <feColorMatrix
                 in="SourceGraphic"
                 type="matrix"
-                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -30 30 0 0"
-                result="blueMask"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 30 -30 0 0"
+                result="greenMask"
               />
-              <feComposite in="blueMask" in2="SourceAlpha" operator="in" result="letterMask" />
-              <feFlood floodColor="white" result="white" />
-              <feComposite in="white" in2="letterMask" operator="in" result="whiteLetters" />
+              <feComposite in="greenMask" in2="SourceAlpha" operator="in" result="symbolMask" />
+              <feFlood floodColor={onDark ? '#ffffff' : '#2f3238'} result="baseColor" />
+              <feComposite in="baseColor" in2="SourceAlpha" operator="in" result="baseLogo" />
+              <feFlood floodColor="#ff7a18" result="accentColor" />
+              <feComposite in="accentColor" in2="symbolMask" operator="in" result="accentSymbol" />
               <feMerge>
-                <feMergeNode in="SourceGraphic" />
-                <feMergeNode in="whiteLetters" />
+                <feMergeNode in="baseLogo" />
+                <feMergeNode in="accentSymbol" />
               </feMerge>
             </filter>
           </defs>
         </svg>
-      )}
+      }
       <img
         src="/images/1way-logo.png"
         alt={decorative ? '' : '1way'}
         width="2172"
         height="724"
-        style={onDark ? { filter: `url(#${filterId})` } : undefined}
+        style={{ filter: `url(#${filterId})` }}
       />
     </span>
   )
