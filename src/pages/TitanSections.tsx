@@ -642,6 +642,20 @@ export function FaqSection() {
 }
 
 export function ContactSection() {
+  const [showContactOptions, setShowContactOptions] = useState(false)
+  const [copyMessage, setCopyMessage] = useState('')
+  const subject = 'Titan — conversa sobre o projeto'
+  const gmailUrl = `https://mail.google.com/mail/?${new URLSearchParams({ view: 'cm', fs: '1', to: company.email, su: subject })}`
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(company.email)
+      setCopyMessage('E-mail copiado. Cole no serviço de e-mail de sua preferência.')
+    } catch {
+      setCopyMessage(
+        `Não foi possível copiar automaticamente. Copie este endereço: ${company.email}`,
+      )
+    }
+  }
   return (
     <section id="contato" className="section contact-section" aria-labelledby="contato-titulo">
       <div className="container contact-layout">
@@ -652,12 +666,49 @@ export function ContactSection() {
             Atua em frigorífico, exportadora, cooperativa ou certificadora? Vamos conversar sobre os
             desafios da sua operação e possibilidades de validação do Titan Livestock.
           </p>
-          <a
+          <button
+            type="button"
             className="button"
-            href={`mailto:${company.email}?subject=Titan%20Livestock%20-%20conversa%20sobre%20validacao`}
+            aria-expanded={showContactOptions}
+            aria-controls="contact-options"
+            onClick={() => setShowContactOptions(!showContactOptions)}
           >
             Conversar sobre o projeto
-          </a>
+          </button>
+          {showContactOptions && (
+            <div
+              id="contact-options"
+              className="contact-options"
+              role="region"
+              aria-label="Opções de contato"
+            >
+              <h3>Como prefere escrever para a 1way?</h3>
+              <p>Escolha uma opção para preparar sua mensagem. O envio é feito por você.</p>
+              <div className="contact-option-actions">
+                <a
+                  className="button secondary"
+                  href={`mailto:${company.email}?subject=${encodeURIComponent(subject)}`}
+                >
+                  Abrir aplicativo de e-mail
+                </a>
+                <a
+                  className="button secondary"
+                  href={gmailUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Escrever no Gmail (nova aba)
+                </a>
+                <button type="button" className="button secondary" onClick={() => void copyEmail()}>
+                  Copiar e-mail
+                </button>
+              </div>
+              <p className="hint">Destino: {company.email}</p>
+              <p role="status" className="contact-copy-status">
+                {copyMessage}
+              </p>
+            </div>
+          )}
         </div>
         <dl className="contact">
           <dt>Responsável</dt>
