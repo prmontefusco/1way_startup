@@ -103,7 +103,9 @@ export function Home() {
             <p>
               <strong>CVLIVRE:</strong> plataforma de currículos já disponível online.{' '}
               <strong>1way — fila digital:</strong> aplicação de atendimento em desenvolvimento, com
-              conclusão prevista para o fim de dezembro de 2026.
+              conclusão prevista para o fim de dezembro de 2026. <strong>1Way English:</strong>{' '}
+              aplicativo de prática de inglês em validação, com ajustes e distribuição como próximas
+              etapas.
             </p>
           </div>
           <Link className="button secondary" to="/portfolio">

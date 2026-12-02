@@ -558,9 +558,10 @@ export function AboutSection() {
           </div>
           <div>
             <p className="section-lead">
-              A 1way é a startup por trás do Titan, do CVLIVRE e da aplicação 1way de fila digital.
-              O projeto Titan é liderado por {company.owner}, engenheiro de software com experiência
-              em manutenção aeronáutica, automotiva e industrial e gestão de operações.
+              A 1way é a startup por trás do Titan, do CVLIVRE, do 1Way English e da aplicação 1way
+              de fila digital. O projeto Titan é liderado por {company.owner}, engenheiro de
+              software com experiência em manutenção aeronáutica, automotiva e industrial e gestão
+              de operações.
             </p>
             <p>
               Essa vivência em contextos nos quais rastreabilidade importa inspira a construção de

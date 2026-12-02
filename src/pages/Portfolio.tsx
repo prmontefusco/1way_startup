@@ -9,8 +9,8 @@ export function PortfolioPage() {
           <p className="kicker">Portfólio da 1way</p>
           <h1>Produtos para diferentes desafios.</h1>
           <p className="section-lead">
-            Do currículo profissional ao atendimento e às decisões baseadas em evidências. Conheça
-            os projetos da startup e o estágio de cada solução.
+            Currículos, aprendizagem de inglês, atendimento e decisões baseadas em evidências.
+            Conheça os projetos da startup e o estágio de cada solução.
           </p>
         </div>
       </section>
@@ -67,6 +67,43 @@ export function PortfolioPage() {
               </p>
               <Link className="text-link" to="/sobre#contato">
                 Saber mais sobre a fila digital
+              </Link>
+            </article>
+            <article className="portfolio-card" aria-labelledby="english-titulo">
+              <div className="portfolio-brand portfolio-english-brand">
+                <svg
+                  viewBox="0 350 1254 560"
+                  role="img"
+                  aria-label="1Way English"
+                  className="english-logo"
+                >
+                  <image href="/images/1way-english-logo.png" width="1254" height="1254" />
+                </svg>
+              </div>
+              <span className="badge iniciado">Em validação</span>
+              <h3 id="english-titulo">1Way English</h3>
+              <p className="tagline">Inglês em conversas naturais, como entre amigos</p>
+              <p>
+                A proposta é praticar inglês em conversas que se aproximam de um bate-papo real:
+                falar sobre o dia, compartilhar interesses, fazer perguntas e desenvolver o assunto,
+                como em uma conversa entre amigos. Personagens virtuais com inteligência artificial
+                atuam como professores e parceiros de conversa, por voz ou texto, com adaptação ao
+                nível escolhido pelo estudante.
+              </p>
+              <p>
+                Um espaço para experimentar o idioma e ganhar confiança ao se expressar, com apoio
+                para entender e se fazer entender ao longo da conversa.
+              </p>
+              <p className="portfolio-date">
+                <strong>Próximas etapas:</strong> ajustes a partir da validação e preparação para
+                distribuição.
+              </p>
+              <p className="scope-note">
+                Aplicativo em processo de validação. A distribuição pública será uma etapa
+                posterior; ainda não há link de download divulgado aqui.
+              </p>
+              <Link className="text-link" to="/sobre#contato">
+                Saber mais sobre o 1Way English
               </Link>
             </article>
             <article className="portfolio-card" aria-labelledby="portfolio-titan-titulo">

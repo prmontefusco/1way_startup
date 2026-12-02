@@ -1744,3 +1744,23 @@ html {
     min-height: auto;
   }
 }
+
+.portfolio-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.portfolio-english-brand {
+  background: #2f3238;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  justify-content: center;
+}
+.english-logo {
+  width: min(100%, 260px);
+  height: auto;
+  display: block;
+}
+@media (max-width: 680px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
