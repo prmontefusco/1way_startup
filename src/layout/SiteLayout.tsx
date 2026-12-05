@@ -5,6 +5,7 @@ import { useAuth } from '../auth/AuthContext'
 import { company } from '../config/company'
 import { BrandLogo } from '../components/BrandLogo'
 import { Seo } from '../components/Seo'
+import { TitanNavigation } from './TitanNavigation'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -52,10 +53,23 @@ export function SiteLayout() {
             <NavLink to="/" end>
               Início
             </NavLink>
-            <NavLink to="/titan-core">Titan Core</NavLink>
-            <NavLink to="/livestock">Livestock</NavLink>
-            <NavLink to="/asset">Asset</NavLink>
-            <NavLink to="/verticais">Verticais</NavLink>
+            <TitanNavigation />
+            <a
+              href="https://call.1way.com.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="1Way Smart Call (nova aba)"
+            >
+              1Way Smart Call
+            </a>
+            <a
+              href="https://cvlivre.com.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="CVLivre (nova aba)"
+            >
+              CVLivre
+            </a>
             <NavLink to="/portfolio">Portfólio</NavLink>
             <NavLink to="/sobre">Sobre e contato</NavLink>
             <AccountLinks />

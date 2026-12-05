@@ -48,7 +48,7 @@ export function Home() {
       </section>
       <section className="section" aria-labelledby="explorar-titulo">
         <div className="container">
-          <p className="kicker">Conheça o projeto no seu ritmo</p>
+          <p className="kicker">Conheça o Titan</p>
           <h2 id="explorar-titulo">Uma base de confiança. Aplicações com propósito.</h2>
           <div className="home-paths">
             <article>

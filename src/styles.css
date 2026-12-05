@@ -1764,3 +1764,72 @@ html {
     grid-template-columns: 1fr;
   }
 }
+
+/* Navegação agrupada da família Titan: abre por clique ou teclado. */
+.site-header {
+  position: relative;
+  z-index: 20;
+}
+.titan-navigation {
+  position: relative;
+}
+.titan-navigation > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: #2f3238;
+}
+.titan-navigation > summary::-webkit-details-marker {
+  display: none;
+}
+.nav-chevron {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -0.2rem;
+}
+.titan-navigation[open] .nav-chevron {
+  transform: rotate(225deg);
+  margin-top: 0.2rem;
+}
+.titan-navigation.is-current > summary {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.titan-submenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 30;
+  width: 240px;
+  max-width: calc(100vw - 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 30px #2f32381f;
+}
+.site-header .titan-submenu a {
+  display: block;
+  min-height: 44px;
+  padding: 0.7rem 0.85rem;
+  border-radius: 4px;
+}
+.site-header .titan-submenu a:hover,
+.site-header .titan-submenu a.active {
+  background: #fff0e3;
+  color: #873300;
+}
+.titan-submenu-all {
+  border-top: 1px solid var(--line);
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+}
