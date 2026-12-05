@@ -45,29 +45,30 @@ export function PortfolioPage() {
                 <img
                   className="queue-product-logo"
                   src="/images/1way-fila-logo.png"
-                  alt="1way — fila digital"
+                  alt="1Way Smart Call"
                   width="512"
                   height="512"
                 />
               </div>
-              <span className="badge em-desenvolvimento">Em desenvolvimento</span>
-              <h3 id="fila-titulo">1way — fila digital</h3>
+              <span className="badge iniciado">Em validação</span>
+              <h3 id="fila-titulo">1Way Smart Call</h3>
               <p className="tagline">Chamadas e acompanhamento em tempo real</p>
               <p>
                 Aplicação de fila digital para restaurantes, cafeterias, lojas e pontos de retirada.
                 A proposta é organizar as chamadas e permitir acompanhar o atendimento em tempo
                 real, com suporte a português e espanhol.
               </p>
-              <p className="portfolio-date">
-                <strong>Conclusão prevista:</strong> até o fim de dezembro de 2026.
-              </p>
               <p className="scope-note">
-                Meta de desenvolvimento, sujeita à conclusão das etapas e validações. Ainda sem
-                acesso público de produção divulgado.
+                Em fase de validação, com site disponível para conhecer a solução.
               </p>
-              <Link className="text-link" to="/sobre#contato">
-                Saber mais sobre a fila digital
-              </Link>
+              <a
+                className="button"
+                href="https://call.1way.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Conhecer 1Way Smart Call (nova aba)
+              </a>
             </article>
             <article className="portfolio-card" aria-labelledby="english-titulo">
               <div className="portfolio-brand portfolio-english-brand">
@@ -128,8 +129,8 @@ export function PortfolioPage() {
             </article>
           </div>
           <p className="scope-note">
-            A 1way é a startup que reúne este portfólio. “1way — fila digital” identifica a
-            aplicação de atendimento; Titan é a família de soluções de confiança.
+            A 1way é a startup que reúne este portfólio. “1Way Smart Call” identifica a aplicação de
+            atendimento; Titan é a família de soluções de confiança.
           </p>
         </div>
       </section>

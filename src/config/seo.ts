@@ -45,9 +45,9 @@ export const PUBLIC_PAGES = {
     image: '/images/1way-logo.png',
   },
   '/portfolio': {
-    title: 'Portfólio 1way | CVLIVRE, 1Way English, fila digital e Titan',
+    title: 'Portfólio 1way | CVLIVRE, English, Smart Call e Titan',
     description:
-      'Conheça os projetos da 1way: CVLIVRE ativo, 1Way English em validação, fila digital em desenvolvimento e a plataforma de confiança Titan.',
+      'Conheça os projetos da 1way: CVLIVRE ativo, 1Way Smart Call e 1Way English em validação, além da plataforma de confiança Titan.',
     name: 'Portfólio',
     image: '/images/1way-logo.png',
   },
