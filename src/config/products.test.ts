@@ -39,6 +39,6 @@ describe('empresa', () => {
   })
 
   it('o link de telefone usa só dígitos e o código do país', () => {
-    expect(company.phoneHref).toBe('tel:+5567991753760')
+    expect(company.phoneHref).toBe('tel:+5567992753760')
   })
 })

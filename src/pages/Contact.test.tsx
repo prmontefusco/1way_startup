@@ -11,6 +11,14 @@ it('oferece alternativas ao mailto e copia o e-mail sem enviar uma mensagem', as
   await user.click(button)
   const panel = screen.getByRole('region', { name: 'Opções de contato' })
   expect(button).toHaveAttribute('aria-expanded', 'true')
+  const whatsapp = new URL(
+    within(panel)
+      .getByRole('link', { name: /Conversar pelo WhatsApp/ })
+      .getAttribute('href')!,
+  )
+  expect(whatsapp.origin).toBe('https://wa.me')
+  expect(whatsapp.pathname).toBe('/5567992753760')
+  expect(whatsapp.searchParams.get('text')).toContain('projetos da 1way')
   const gmail = new URL(
     within(panel)
       .getByRole('link', { name: /Escrever no Gmail/ })

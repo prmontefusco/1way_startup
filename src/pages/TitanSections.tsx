@@ -687,6 +687,14 @@ export function ContactSection() {
               <p>Escolha uma opção para preparar sua mensagem. O envio é feito por você.</p>
               <div className="contact-option-actions">
                 <a
+                  className="button"
+                  href={`${company.whatsappHref}?text=${encodeURIComponent('Olá! Gostaria de conversar sobre os projetos da 1way.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Conversar pelo WhatsApp (nova aba)
+                </a>
+                <a
                   className="button secondary"
                   href={`mailto:${company.email}?subject=${encodeURIComponent(subject)}`}
                 >
@@ -704,7 +712,7 @@ export function ContactSection() {
                   Copiar e-mail
                 </button>
               </div>
-              <p className="hint">Destino: {company.email}</p>
+              <p className="hint">E-mail: {company.email}</p>
               <p role="status" className="contact-copy-status">
                 {copyMessage}
               </p>
@@ -721,6 +729,12 @@ export function ContactSection() {
           <dt>Telefone</dt>
           <dd>
             <a href={company.phoneHref}>{company.phone}</a>
+          </dd>
+          <dt>WhatsApp</dt>
+          <dd>
+            <a href={company.whatsappHref} target="_blank" rel="noopener noreferrer">
+              Abrir conversa no WhatsApp (nova aba)
+            </a>
           </dd>
           <dt>Endereço</dt>
           <dd>

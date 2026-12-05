@@ -4,8 +4,9 @@ export const company = {
   name: '1way',
   owner: 'Paulo Roberto Montefusco',
   email: 'prmontefusco@gmail.com',
-  phone: '+55 (67) 99175-3760',
-  phoneHref: 'tel:+5567991753760',
+  phone: '+55 (67) 99275-3760',
+  phoneHref: 'tel:+5567992753760',
+  whatsappHref: 'https://wa.me/5567992753760',
   address: {
     street: 'Travessa Coronel Atos Pereira da Silveira, 115',
     neighborhood: 'Vila BNH',
